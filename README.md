@@ -109,13 +109,8 @@ My opinion: n8n is better for quick drawing and showing the flow to other people
 | Gemini 3.8 Flash gave error 503 | Google was too busy | Switched to Gemini 3.5 Flash |
 | I could not find my exported file | It was saved with a hidden name starting with a dot | Used `ls -la` and copied it with the exact name |
 
-## Things that are not perfect
+ 
 
-- The Google Doc made by n8n still shows some Markdown symbols like `**` and `###`.
-- I only tested with one project idea.
-- Free API limits slowed me down, so I could not run many repeat tests.
-
-## Safety note
-
-My keys are only in `.env` files, which Git ignores. Some keys were visible in my screenshots, so I will create new keys after submitting.
+ 
+ 
 
