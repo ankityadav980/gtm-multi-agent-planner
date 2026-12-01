@@ -1,0 +1,354 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "49185a64-6ede-484c-bee0-cb0f134d92ec",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:8000/health",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ed7ffeb9-f1f6-422b-a9fc-cee0a8fba156",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the Head Planner. Project brief: Launch an AI note-taking app for college students in India. Write a research plan with 5 short questions for the Research Agent.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "42f12b7c-2bbb-4f33-a77a-3c43569b44dd",
+      "name": "Head Planner",
+      "notes": " "
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        208
+      ],
+      "id": "e8bf247f-2670-4f2e-9692-90d2eee537c0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zvIjJXEODgCjrHBG",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the Research Agent. Here is the research plan: {{ $json.output }}\n\nList the 5 questions again and, for each one, write one short sentence on what kind of source could answer it.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        816,
+        16
+      ],
+      "id": "96392d2b-d92e-419f-a191-b495f1ac541f",
+      "name": "Research Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        224
+      ],
+      "id": "f8cb2909-e98d-4a19-8d2d-36115e23b271",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zvIjJXEODgCjrHBG",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the Analyst Agent. Here is the research output: {{ $json.output }}\n\nCreate a table of 3 example competitors for an AI note-taking app for college students in India. Columns: Competitor, Strength, Weakness. Then write a short SWOT (one line for each of Strengths, Weaknesses, Opportunities, Threats).",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1152,
+        16
+      ],
+      "id": "db39742f-92c9-4886-9d1a-b0838a3f4ed9",
+      "name": "Analyst Agent."
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1056,
+        224
+      ],
+      "id": "f5099322-7623-4a89-8aa8-4acb92c39324",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zvIjJXEODgCjrHBG",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1424,
+        224
+      ],
+      "id": "2fa41d3c-2ddd-4916-9e81-cd990325d820",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "zvIjJXEODgCjrHBG",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are the Strategy Agent. Here is the analysis: {{ $json.output }}\n\nWrite a short go-to-market (GTM) plan for an AI note-taking app for college students in India. Use these headings:\n1. Ideal Customer Profile (ICP)\n2. Value Proposition\n3. Key Messaging (3 lines)\n4. Channels (3 channels)\n5. 30-Day Launch Plan (4 weekly steps)",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1552,
+        16
+      ],
+      "id": "8135c86b-7807-49dc-b4e6-50ac6db26f98",
+      "name": "Strategy Agent"
+    },
+    {
+      "parameters": {
+        "driveId": "=myDrive",
+        "folderId": "=root",
+        "title": "GTM Plan - AI Note-Taking App"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        16
+      ],
+      "id": "4a2d0c50-b3d3-4161-b50c-14821d22aacc",
+      "name": "Docs Writer.",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "mpNZQaYveIi8aoNC",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "=1sjBr4DFsFEHp0K5xiyXb9jXeqcpJ8C_NmuRyHT3Q0DI",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('Strategy Agent').item.json.output }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        2144,
+        16
+      ],
+      "id": "675253f4-cb6d-48bb-ab30-80964d964f3c",
+      "name": "Update a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "mpNZQaYveIi8aoNC",
+          "name": "Google Docs account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Head Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Head Planner",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Head Planner": {
+      "main": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Analyst Agent.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyst Agent.",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyst Agent.": {
+      "main": [
+        [
+          {
+            "node": "Strategy Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Strategy Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strategy Agent": {
+      "main": [
+        [
+          {
+            "node": "Docs Writer.",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Docs Writer.": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2f67cb69-0dc8-4ee7-85c8-06e2ca568500",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "94dd950c6b34ddf167a7ca8231255f73d6cbe91b4f31104920f0b8aa01533fa4"
+  },
+  "nodeGroups": [],
+  "id": "2apa3eO1YakxERWW",
+  "tags": []
+}

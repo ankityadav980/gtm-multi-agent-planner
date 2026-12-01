@@ -1,0 +1,34 @@
+planning_task:
+  description: >
+    Project brief: {brief}
+    Write exactly 3 short research questions for the Research Agent.
+  expected_output: >
+    A numbered list of 3 research questions.
+  agent: head_planner
+
+research_task:
+  description: >
+    Use the research questions from the planner. For each question, use
+    the web_search tool once. For every source you use, call the
+    save_citation tool. Only use links returned by the tools.
+  expected_output: >
+    A list of findings. Each line looks like: [E002] finding - link
+  agent: research_agent
+
+analysis_task:
+  description: >
+    Using only the research findings, make a table of 3 competitors with
+    columns Competitor, Strength, Weakness. Then write a 4-line SWOT.
+    Cite evidence IDs like [E002] for each claim.
+  expected_output: >
+    A competitor table and a 4-line SWOT, with evidence IDs.
+  agent: analyst_agent
+
+strategy_task:
+  description: >
+    Using the analysis, write a short GTM plan with these headings:
+    Ideal Customer Profile, Value Proposition, Key Messaging (3 lines),
+    Channels (3), 30-Day Launch Plan (4 weekly steps).
+  expected_output: >
+    A GTM plan in Markdown with the five headings.
+  agent: strategy_agent
